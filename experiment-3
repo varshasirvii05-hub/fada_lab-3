@@ -1,0 +1,100 @@
+import pandas as pd
+import numpy as np
+
+# 1. Create student performance dataset
+data = {
+    "student": [
+        "Varsha", "Jeevan", "Praveen", "Sai Krishna",
+        "Rahul", "Priya", "Anu", "Kiran",
+        "Ravi", "Sneha"
+    ],
+    "study_hours": [2, 3, 5, 6, 4, 7, 8, 5, 3, 9],
+    "marks": [45, 50, 65, 70, 55, 80, 90, 65, 48, 95]
+}
+
+df = pd.DataFrame(data)
+
+# 2. Display dataset
+print("STUDENT PERFORMANCE DATASET")
+print(df.to_string(index=False))
+
+# 3. Calculate pass or fail
+df["result"] = np.where(df["marks"] >= 50, "Pass", "Fail")
+
+print("\nSTUDENT RESULTS")
+print(df.to_string(index=False))
+
+# 4. Descriptive statistics
+print("\nDESCRIPTIVE STATISTICS")
+
+print("\nMean:")
+print(df[["study_hours", "marks"]].mean())
+
+print("\nMedian:")
+print(df[["study_hours", "marks"]].median())
+
+print("\nMode:")
+print(df[["study_hours", "marks"]].mode().iloc[0])
+
+print("\nVariance:")
+print(df[["study_hours", "marks"]].var())
+
+print("\nStandard Deviation:")
+print(df[["study_hours", "marks"]].std())
+
+# 5. Simple probability
+total_students = len(df)
+
+passed_students = len(df[df["result"] == "Pass"])
+failed_students = len(df[df["result"] == "Fail"])
+
+probability_pass = passed_students / total_students
+probability_fail = failed_students / total_students
+
+print("\nSIMPLE PROBABILITY")
+
+print("Total Students:", total_students)
+print("Passed Students:", passed_students)
+print("Failed Students:", failed_students)
+
+print("Probability of Passing:", probability_pass)
+print("Probability of Failing:", probability_fail)
+
+# 6. Conditional probability
+# Probability of passing given study hours above 5
+
+high_study = df[df["study_hours"] > 5]
+
+high_study_pass = len(
+    high_study[high_study["result"] == "Pass"]
+)
+
+conditional_probability = (
+    high_study_pass / len(high_study)
+    if len(high_study) > 0 else 0
+)
+
+print("\nCONDITIONAL PROBABILITY")
+
+print("Students studying more than 5 hours:", len(high_study))
+print("Students passed among them:", high_study_pass)
+
+print(
+    "Probability of Passing given Study Hours > 5:",
+    conditional_probability
+)
+
+# 7. Correlation
+correlation = df["study_hours"].corr(df["marks"])
+
+print("\nCORRELATION")
+print("Correlation between Study Hours and Marks:", correlation)
+
+# 8. Final summary
+print("\nFINAL SUMMARY")
+print("Average Marks:", df["marks"].mean())
+print("Average Study Hours:", df["study_hours"].mean())
+print("Pass Percentage:", probability_pass * 100)
+print("Conditional Pass Percentage:", conditional_probability * 100)
+
+print("\nSTATISTICAL ANALYSIS COMPLETED SUCCESSFULLY!")
